@@ -1,0 +1,25 @@
+{% for entry in entries %}
+    <article class="entry" aria-label="Entry from {{ entry.created_at|date:'d/m/Y' }}">
+        <div>
+            <p class="entry-meta">
+                <!-- aria-hidden en el emoji — decorativo, sin valor semántico -->
+                <span aria-hidden="true">{{ entry.get_mood_display }}</span>
+                <span class="sr-only">Mood: {{ entry.mood }}</span>
+                · {{ entry.created_at|date:"d/m/Y" }}
+            </p>
+            <p class="entry-content">{{ entry.content }}</p>
+        </div>
+
+        <button class="btn-delete"
+                hx-delete="/delete/{{ entry.pk }}/"
+                hx-target="#entry-list"
+                hx-swap="innerHTML"
+                hx-confirm="Delete this entry?"
+                aria-label="Delete entry from {{ entry.created_at|date:'d/m/Y' }}">
+            <!-- aria-hidden en l'icône — le label du bouton suffit -->
+            <span aria-hidden="true">✕</span>
+        </button>
+    </article>
+{% empty %}
+    <p class="empty-state">No entries yet. Add your first one!</p>
+{% endfor %}

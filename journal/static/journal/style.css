@@ -1,0 +1,194 @@
+/* ===== FONT IMPORT ===== */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+    background: #FFC8DD;
+    background-attachment: fixed;
+    color: #4a3b52;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* ===== TITRE ===== */
+h1 {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 2.1rem;
+    color: #5b3d6b;
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+}
+
+/* ===== FORMULAIRE ===== */
+.form-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(6px);
+    border-radius: 1.2rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 14px rgba(149, 117, 205, 0.18);
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.6);
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: #6b4c7a;
+}
+
+textarea,
+select {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid #e3c9ed;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fffbfe;
+    color: #4a3b52;
+    margin-bottom: 1rem;
+}
+
+/* Focus visible */
+textarea:focus,
+select:focus,
+button:focus {
+    outline: 3px solid #A2D2FF;
+    outline-offset: 2px;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: #CDB4DB;
+    color: #4a3b52;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.65rem;
+    border: none;
+    border-radius: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #b89bc9;
+}
+
+/* ===== FILTRE ===== */
+.filter-wrapper {
+    margin-bottom: 1.5rem;
+}
+
+.filter-wrapper label {
+    margin-bottom: 0.4rem;
+    color: #4a6fa5;
+}
+
+.filter-wrapper select {
+    margin-bottom: 0;
+    border-color: #bcdcff;
+}
+
+/* ===== ENTRIES ===== */
+.entry {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(6px);
+    border-radius: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 14px rgba(255, 175, 204, 0.2);
+    border: 1px solid rgba(255,255,255,0.6);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.entry-meta {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #a574a8;
+    margin-bottom: 0.4rem;
+}
+
+.entry-content {
+    color: #4a3b52;
+}
+
+.btn-delete {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #d8b8e0;
+    font-size: 1.2rem;
+    padding: 0.25rem;
+    border-radius: 0.5rem;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-delete:hover {
+    color: #e05c8a;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+    text-align: center;
+    color: #7a6485;
+    margin-top: 2rem;
+}
+
+/* ===== SKIP LINK ===== */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    background: #5b3d6b;
+    color: white;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    border-radius: 0 0 0.5rem 0;
+    font-weight: 600;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ===== LIVE REGION (annonces lecteur d'écran) ===== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+}

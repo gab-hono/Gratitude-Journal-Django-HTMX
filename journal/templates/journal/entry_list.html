@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gratitude Journal</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'journal/favicon.svg' %}">
+    <link rel="stylesheet" href="{% static 'journal/style.css' %}">
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+</head>
+<body>
+
+    <!-- Skip link : permet aux utilisateurs clavier de sauter la nav -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Live region : annonce les changements aux lecteurs d'écran -->
+    <div id="live-region"
+         role="status"
+         aria-live="polite"
+         aria-atomic="true"
+         class="sr-only">
+    </div>
+
+    <div class="container">
+
+        <h1>Gratitude Journal </h1>
+
+        <!-- main identifie le contenu principal — critère RGAA -->
+        <main id="main-content">
+
+            <section aria-labelledby="form-title">
+                <h2 id="form-title" class="sr-only">Add a new entry</h2>
+                <div class="form-card">
+                    <form hx-post="/create/"
+                          hx-target="#entry-list"
+                          hx-swap="innerHTML"
+                          hx-on::after-request="this.reset()"
+                          aria-label="New gratitude entry">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn-submit">
+                            Add entry
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section aria-labelledby="entries-title">
+                <h2 id="entries-title" class="sr-only">Your entries</h2>
+
+                <!-- Label explicite lié au select — jamais de select sans label -->
+                <div class="filter-wrapper">
+                    <label for="mood-filter">Filter by mood</label>
+                    <select id="mood-filter"
+                            hx-get="/filter/"
+                            hx-target="#entry-list"
+                            hx-swap="innerHTML"
+                            hx-trigger="change"
+                            name="mood">
+                        <option value="">All moods</option>
+                        <option value="great">😄 Great</option>
+                        <option value="good">🙂 Good</option>
+                        <option value="neutral">🎈 Neutral</option>
+                        <option value="tired">🥱 Tired</option>
+                        <option value="hard">💔 Hard day</option>
+                    </select>
+                </div>
+
+                <div id="entry-list" aria-live="polite">
+                    {% include 'journal/partials/entry_list_items.html' %}
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        document.body.addEventListener('htmx:configRequest', function(evt) {
+            evt.detail.headers['X-CSRFToken'] = '{{ csrf_token }}';
+        });
+
+        // Annonce les changements dynamiques au lecteur d'écran
+        document.body.addEventListener('htmx:afterSwap', function(evt) {
+            const region = document.getElementById('live-region');
+            if (evt.detail.target.id === 'entry-list') {
+                const count = evt.detail.target.querySelectorAll('.entry').length;
+                region.textContent = count + ' entries displayed.';
+            }
+        });
+    </script>
+
+</body>
+</html>
